@@ -2,16 +2,17 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tabula Rasa vs. Arketipsel İnsan Doğası | Karşılaştırmalı Edebiyat</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tabula Rasa vs. Arketipsel İnsan Doğası</title>
     <style>
         :root {
-            --bg-dark: #0a0a0c;
-            --bg-card: #131318;
-            --text-main: #f4f4f6;
-            --text-muted: #9ca3af;
-            --accent-red: #dc2626;
-            --accent-gold: #d97706;
+            --bg-outer: #050507;
+            --slide-bg: #111116;
+            --card-bg: #181820;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-red: #ef4444;
+            --accent-gold: #f59e0b;
             --border-color: #27272a;
         }
 
@@ -23,182 +24,222 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-dark);
+            background-color: var(--bg-outer);
             color: var(--text-main);
-            overflow: hidden;
-            height: 100vh;
-            width: 100vw;
+            min-height: 100dvh;
             display: flex;
             flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
         }
 
-        /* Progress Bar */
-        .progress-container {
+        /* PowerPoint 16:9 Slide Frame */
+        .presentation-stage {
             width: 100%;
-            height: 4px;
-            background: #1f1f23;
-            position: fixed;
-            top: 0;
-            left: 0;
-            z-index: 100;
+            max-width: 1200px;
+            aspect-ratio: 16 / 9;
+            background: var(--slide-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
         }
 
-        .progress-bar {
+        /* Top Progress Bar inside Slide */
+        .progress-track {
+            width: 100%;
+            height: 5px;
+            background: #1e1e26;
+            flex-shrink: 0;
+        }
+
+        .progress-fill {
             height: 100%;
             background: linear-gradient(90deg, var(--accent-gold), var(--accent-red));
             width: 12.5%;
             transition: width 0.3s ease;
         }
 
-        /* Slide Container */
-        .slides-wrapper {
+        /* Slide Content Area */
+        .slides-container {
             flex: 1;
             position: relative;
-            width: 100%;
-            height: 100%;
-        }
-
-        .slide {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            padding: 4rem 6rem;
+            overflow-y: auto;
+            padding: 2.5rem 3.5rem;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            opacity: 0;
-            pointer-events: none;
-            transform: translateY(15px);
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .slide {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+            animation: fadeIn 0.3s ease;
         }
 
         .slide.active {
-            opacity: 1;
-            pointer-events: auto;
-            transform: translateY(0);
+            display: flex;
         }
 
-        .tag {
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Slide Header */
+        .slide-header {
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .badge {
             display: inline-block;
-            font-size: 0.85rem;
-            font-weight: 700;
-            letter-spacing: 2px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
-            color: var(--accent-red);
-            margin-bottom: 1rem;
-            border-left: 3px solid var(--accent-red);
-            padding-left: 10px;
+            padding: 0.25rem 0.65rem;
+            border-radius: 4px;
+            margin-bottom: 0.6rem;
         }
 
-        .tag.gold {
+        .badge.gold {
+            background: rgba(245, 158, 11, 0.15);
             color: var(--accent-gold);
-            border-left-color: var(--accent-gold);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .badge.red {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--accent-red);
+            border: 1px solid rgba(239, 68, 68, 0.3);
         }
 
         h1 {
-            font-size: 3.2rem;
+            font-size: 2.5rem;
             line-height: 1.15;
             font-weight: 800;
-            margin-bottom: 1.5rem;
             letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
         }
 
         h2 {
-            font-size: 2.4rem;
+            font-size: 1.85rem;
             line-height: 1.2;
             font-weight: 700;
-            margin-bottom: 1.5rem;
         }
 
-        p.subtitle {
-            font-size: 1.35rem;
+        .subtitle {
+            font-size: 1.1rem;
             color: var(--text-muted);
-            max-width: 850px;
-            line-height: 1.6;
+            line-height: 1.5;
+            margin-top: 0.4rem;
         }
 
-        .grid-2 {
+        /* Two Column Layout */
+        .cols-2 {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 2.5rem;
-            margin-top: 1.5rem;
+            gap: 1.5rem;
+            flex: 1;
+            align-items: stretch;
         }
 
-        .card {
-            background: var(--bg-card);
+        .box {
+            background: var(--card-bg);
             border: 1px solid var(--border-color);
-            padding: 2rem;
-            border-radius: 12px;
+            border-radius: 10px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
-        .card h3 {
-            font-size: 1.4rem;
-            margin-bottom: 1rem;
-            color: var(--text-main);
+        .box h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.9rem;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
-        .card ul {
+        .box ul {
             list-style: none;
         }
 
-        .card ul li {
-            font-size: 1.15rem;
+        .box ul li {
+            font-size: 0.98rem;
             color: var(--text-muted);
-            margin-bottom: 0.85rem;
-            padding-left: 1.2rem;
+            margin-bottom: 0.75rem;
+            padding-left: 1.1rem;
             position: relative;
-            line-height: 1.5;
+            line-height: 1.45;
         }
 
-        .card ul li::before {
-            content: "▪";
-            color: var(--accent-red);
+        .box ul li:last-child {
+            margin-bottom: 0;
+        }
+
+        .box ul li::before {
+            content: "▸";
             position: absolute;
             left: 0;
+            color: var(--accent-red);
             font-weight: bold;
         }
 
-        .card.gold ul li::before {
+        .box.gold ul li::before {
             color: var(--accent-gold);
         }
 
-        .quote-box {
-            background: rgba(220, 38, 38, 0.08);
-            border-left: 4px solid var(--accent-red);
-            padding: 1.5rem 2rem;
-            margin-top: 1.5rem;
-            border-radius: 0 8px 8px 0;
-            font-size: 1.25rem;
-            font-style: italic;
-            color: #e5e7eb;
+        .box ul li strong {
+            color: var(--text-main);
         }
 
-        /* Comparison Table */
+        .hero-quote {
+            margin-top: 1.5rem;
+            padding: 1.25rem 1.5rem;
+            background: rgba(245, 158, 11, 0.08);
+            border-left: 4px solid var(--accent-gold);
+            border-radius: 0 8px 8px 0;
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #e2e8f0;
+            line-height: 1.5;
+        }
+
+        /* Table */
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 1.5rem;
-            background: var(--bg-card);
-            border-radius: 12px;
+            background: var(--card-bg);
+            border-radius: 10px;
             overflow: hidden;
+            border: 1px solid var(--border-color);
         }
 
         th, td {
-            padding: 1.2rem 1.5rem;
+            padding: 0.9rem 1.1rem;
             text-align: left;
             border-bottom: 1px solid var(--border-color);
-            font-size: 1.1rem;
+            font-size: 0.95rem;
         }
 
         th {
-            background: #1c1c24;
-            color: var(--text-main);
+            background: #20202a;
+            color: #fff;
             font-weight: 700;
+            font-size: 0.85rem;
             text-transform: uppercase;
-            font-size: 0.9rem;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
         }
 
         td {
@@ -209,249 +250,340 @@
             color: var(--text-main);
         }
 
-        /* Footer / Controls */
-        .controls {
-            position: fixed;
-            bottom: 1.5rem;
-            right: 3rem;
+        /* Bottom PowerPoint Footer Bar (Never overlaps content) */
+        .slide-footer {
+            height: 52px;
+            background: #0d0d12;
+            border-top: 1px solid var(--border-color);
+            padding: 0 1.5rem;
             display: flex;
             align-items: center;
-            gap: 1rem;
-            z-index: 100;
+            justify-content: space-between;
+            flex-shrink: 0;
         }
 
-        .slide-counter {
-            font-size: 0.95rem;
+        .footer-title {
+            font-size: 0.8rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .nav-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .page-num {
+            font-size: 0.85rem;
             color: var(--text-muted);
+            font-weight: 600;
             font-variant-numeric: tabular-nums;
-            margin-right: 0.5rem;
+            min-width: 45px;
+            text-align: center;
         }
 
-        button {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            padding: 0.6rem 1.1rem;
+        .nav-btn {
+            background: #1e1e26;
+            border: 1px solid #32323e;
+            color: #fff;
+            padding: 0.35rem 0.85rem;
             border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
             cursor: pointer;
-            font-size: 0.95rem;
-            transition: background 0.2s;
+            transition: all 0.15s;
         }
 
-        button:hover {
-            background: #27272a;
+        .nav-btn:hover:not(:disabled) {
+            background: #2e2e3a;
         }
 
-        @media (max-width: 900px) {
-            .slide { padding: 2rem; }
-            h1 { font-size: 2rem; }
-            h2 { font-size: 1.6rem; }
-            .grid-2 { grid-template-columns: 1fr; }
+        .nav-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        /* Mobile / iPhone Portrait Adaptation */
+        @media (max-width: 850px) {
+            body {
+                padding: 0;
+                justify-content: flex-start;
+            }
+
+            .presentation-stage {
+                aspect-ratio: auto;
+                height: 100dvh;
+                border-radius: 0;
+                border: none;
+            }
+
+            .slides-container {
+                padding: 1.5rem 1.25rem;
+                justify-content: flex-start;
+            }
+
+            .slide {
+                height: auto;
+                min-height: 100%;
+            }
+
+            h1 { font-size: 1.65rem; }
+            h2 { font-size: 1.35rem; }
+            .subtitle { font-size: 0.95rem; }
+
+            .cols-2 {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .box {
+                padding: 1.15rem;
+            }
+
+            .box ul li {
+                font-size: 0.92rem;
+            }
+
+            .footer-title {
+                display: none;
+            }
+
+            .slide-footer {
+                justify-content: center;
+            }
+
+            th, td {
+                padding: 0.65rem 0.75rem;
+                font-size: 0.82rem;
+            }
         }
     </style>
 </head>
 <body>
 
-    <div class="progress-container">
-        <div class="progress-bar" id="progressBar"></div>
-    </div>
-
-    <div class="slides-wrapper">
-
-        <!-- SLIDE 1: KAPAK -->
-        <div class="slide active">
-            <span class="tag">Karşılaştırmalı Edebiyat Sunumu</span>
-            <h1>İnsan Doğası Boş Bir Levha mıdır,<br>Yoksa Arketipsel Bir Miras mı?</h1>
-            <p class="subtitle">
-                William Golding’in <em>Sineklerin Tanrısı</em> ve Daniel Defoe’nun <em>Robinson Crusoe</em> Romanlarının <strong>Tabula Rasa</strong> ve <strong>Arketipsel Eleştiri</strong> Bağlamında Karşılaştırılması
-            </p>
-            <div class="quote-box">
-                "Medeniyet, insanın ilkel doğasının üzerine sürülmüş ince bir ciladır; kriz anında o cila dökülür ve geriye milyonlarca yıllık biyolojik ve arketipsel kodlar kalır."
-            </div>
+    <div class="presentation-stage" id="stage">
+        <div class="progress-track">
+            <div class="progress-fill" id="progressBar"></div>
         </div>
 
-        <!-- SLIDE 2: BİZİM CEPHE - ARKETİPSEL ELEŞTİRİ -->
-        <div class="slide">
-            <span class="tag gold">1. Bölüm: Gerçekçi Zemin</span>
-            <h2>Arketipsel Eleştiri & Doğuştan Gelen İnsan Doğası</h2>
-            <p class="subtitle">İnsan zihni sıfırdan yazılan bir kağıt değil, evrimsel ve kolektif kodlarla donatılmış bir sistemdir.</p>
-            <div class="grid-2">
-                <div class="card gold">
-                    <h3>Carl Gustav Jung ve Kolektif Bilinçdışı</h3>
-                    <ul>
-                        <li>İnsan doğuştan evrensel davranış kalıpları (arketip) ile dünyaya gelir.</li>
-                        <li><strong>Gölge (Shadow) Arketipi:</strong> İnsanın içindeki bastırılmış ilkel, yıkıcı ve güç odaklı dürtülerdir.</li>
-                        <li>Kültür ve yasalar bu gölgeyi yok etmez, yalnızca geçici olarak baskılar.</li>
-                    </ul>
+        <div class="slides-container" id="slidesContainer">
+
+            <!-- SLIDE 1 -->
+            <div class="slide active">
+                <div class="slide-header" style="border:none; padding-bottom:0;">
+                    <span class="badge gold">Karşılaştırmalı Edebiyat</span>
+                    <h1>İnsan Doğası Boş Bir Levha mıdır,<br>Yoksa Arketipsel Bir Miras mı?</h1>
+                    <p class="subtitle">
+                        William Golding’in <em>Sineklerin Tanrısı</em> ve Daniel Defoe’nun <em>Robinson Crusoe</em> Romanlarının <strong>Tabula Rasa</strong> ve <strong>Arketipsel Eleştiri</strong> Bağlamında Karşılaştırılması
+                    </p>
                 </div>
-                <div class="card gold">
-                    <h3>Evrimsel ve Hiyerarşik Gerçeklik</h3>
-                    <ul>
-                        <li>İnsan türü hayatta kalmak için kabileleşme, statü ve dominans mekanizmaları geliştirmiştir.</li>
-                        <li>Otorite ve yaptırım ortadan kalktığında "barışçıl eşitlik" değil, güç hiyerarşisi devreye girer.</li>
-                        <li>Edebiyat, bu evrensel insan doğasının laboratuvarıdır.</li>
-                    </ul>
+                <div class="hero-quote">
+                    "Medeniyet, insanın ilkel doğasının üzerine sürülmüş ince bir ciladır; kriz anında o cila dökülür ve geriye milyonlarca yıllık biyolojik ve arketipsel kodlar kalır."
                 </div>
             </div>
-        </div>
 
-        <!-- SLIDE 3: WILLIAM GOLDING - SİNEKLERİN TANRISI -->
-        <div class="slide">
-            <span class="tag gold">2. Bölüm: Edebi Kanıt</span>
-            <h2>William Golding: <em>Sineklerin Tanrısı</em> (1954)</h2>
-            <p class="subtitle">Medeniyetin en üst tabakasından gelen İngiliz çocukları, kuralsız bir adada neye dönüşür?</p>
-            <div class="grid-2">
-                <div class="card gold">
-                    <h3>Cilanın Dökülüşü ve Kabileleşme</h3>
-                    <ul>
-                        <li><strong>Jack Merridew:</strong> Koro şefliğinden (medeniyet) acımasız bir kabile liderine (ilkel arketip) dönüşüm.</li>
-                        <li><strong>Yüz Boyama (Maske):</strong> Utanç ve toplumsal baskı kalktığında ortaya çıkan vahşet özgürlüğü.</li>
-                        <li><strong>Domuzcuk'un Ölümü:</strong> Rasyonalizmin ve "akılcı kuralların" ilkel güç karşısında ezilişi.</li>
-                    </ul>
+            <!-- SLIDE 2 -->
+            <div class="slide">
+                <div class="slide-header">
+                    <span class="badge gold">1. Bölüm • Gerçekçi Zemin</span>
+                    <h2>Arketipsel Eleştiri ve Doğuştan Gelen İnsan Doğası</h2>
+                    <p class="subtitle">İnsan zihni sıfırdan yazılan bir kağıt değil, evrimsel kodlarla donatılmış bir donanımdır.</p>
                 </div>
-                <div class="card gold">
-                    <h3>Canavar (The Beast) Kimdir?</h3>
+                <div class="cols-2">
+                    <div class="box gold">
+                        <h3>Carl Gustav Jung ve Kolektif Bilinçdışı</h3>
+                        <ul>
+                            <li>İnsan doğuştan evrensel davranış kalıpları (<strong>arketip</strong>) ile dünyaya gelir.</li>
+                            <li><strong>Gölge (Shadow) Arketipi:</strong> İnsanın içindeki bastırılmış ilkel, yıkıcı ve güç odaklı dürtülerdir.</li>
+                            <li>Kültür ve yasalar bu gölgeyi yok etmez, yalnızca geçici olarak baskılar.</li>
+                        </ul>
+                    </div>
+                    <div class="box gold">
+                        <h3>Evrimsel ve Hiyerarşik Gerçeklik</h3>
+                        <ul>
+                            <li>İnsan türü hayatta kalmak için <strong>kabileleşme, statü ve dominans</strong> mekanizmaları geliştirmiştir.</li>
+                            <li>Otorite kalktığında "barışçıl eşitlik" değil, sert bir güç hiyerarşisi devreye girer.</li>
+                            <li>Edebiyat, bu değişmeyen insan doğasının en net laboratuvarıdır.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 3 -->
+            <div class="slide">
+                <div class="slide-header">
+                    <span class="badge gold">2. Bölüm • Edebi Kanıt</span>
+                    <h2>William Golding: <em>Sineklerin Tanrısı</em> (1954)</h2>
+                    <p class="subtitle">Medeniyetin en üst tabakasından gelen İngiliz çocukları, kuralsız bir adada neye dönüşür?</p>
+                </div>
+                <div class="cols-2">
+                    <div class="box gold">
+                        <h3>Cilanın Dökülüşü ve Kabileleşme</h3>
+                        <ul>
+                            <li><strong>Jack Merridew:</strong> Koro şefliğinden (medeniyet) acımasız bir kabile liderine (ilkel arketip) dönüşüm.</li>
+                            <li><strong>Yüz Boyama (Maske):</strong> Toplumsal utanç kalktığında ortaya çıkan vahşet özgürlüğü.</li>
+                            <li><strong>Domuzcuk'un Ölümü:</strong> Rasyonalizmin ve akılcı kuralların ilkel güç karşısında ezilişi.</li>
+                        </ul>
+                    </div>
+                    <div class="box gold">
+                        <h3>Canavar (The Beast) Kimdir?</h3>
+                        <ul>
+                            <li>Çocuklar adada dışarıdan gelen bir canavardan korkar.</li>
+                            <li><strong>Simon'ın Keşfi:</strong> Canavar ormanda değil, bizzat kendi içlerindedir.</li>
+                            <li><strong>Golding'in Tezi:</strong> Kötülük ve şiddet sonradan öğrenilmez; insan doğasının ayrılmaz parçasıdır.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 4 -->
+            <div class="slide">
+                <div class="slide-header">
+                    <span class="badge red">3. Bölüm • İdeolojik Yanılgı</span>
+                    <h2>John Locke’un <em>Tabula Rasa</em> Safsatası ve Modern Sol</h2>
+                    <p class="subtitle">"İnsan boş bir levhadır, her şey toplumsal inşadır" dogmasının felsefi ve siyasi kökleri.</p>
+                </div>
+                <div class="cols-2">
+                    <div class="box">
+                        <h3>Locke ve Aydınlanma İyimserliği</h3>
+                        <ul>
+                            <li><strong>John Locke (1689):</strong> İnsan zihni doğuştan boş bir levhadır; karakteri yalnızca çevre yazar.</li>
+                            <li>Bu görüş, insan doğasındaki karanlık ve bencil dürtüleri tamamen yok sayar.</li>
+                            <li>"Doğru sistemi kurarsak kusursuz insan yaratırız" ütopyasının temelidir.</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h3>Sol İdeoloji ve "Boş Sayfa" (Blank Slate)</h3>
+                        <ul>
+                            <li>Modern sol ve <strong>sosyal inşacı</strong> akımlar bu dogmayı mutlaklaştırdı.</li>
+                            <li>Biyolojiyi ve evrimsel psikolojiyi reddedip her şeyi "kültürel kodlama"ya bağladılar.</li>
+                            <li>Şiddetin ve hiyerarşinin kaynağını insan doğasında değil, yalnızca "dış sistemde" aradılar.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 5 -->
+            <div class="slide">
+                <div class="slide-header">
+                    <span class="badge red">4. Bölüm • Aydınlanma Fantezisi</span>
+                    <h2>Daniel Defoe: <em>Robinson Crusoe</em> (1719)</h2>
+                    <p class="subtitle">John Locke felsefesinin edebiyattaki romantik ve gerçek dışı yansıması.</p>
+                </div>
+                <div class="cols-2">
+                    <div class="box">
+                        <h3>Homo Economicus ve Rasyonel Kurucu</h3>
+                        <ul>
+                            <li>Crusoe adaya düştüğünde vahşileşmez; 18. yüzyıl İngiliz düzenini adaya kopyalar.</li>
+                            <li>Çit çeker (özel mülkiyet), takvim tutar (rasyonalizm), muhasebe defteri yazar.</li>
+                            <li>Doğa ve içgüdüler, aklın mutlak kontrolü altındadır.</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h3>Defoe Neden Yanıldı?</h3>
+                        <ul>
+                            <li>Crusoe adaya "boş bir levha" olarak değil, yetişkin bir burjuvanın hazır yazılımıyla gelir.</li>
+                            <li>Defoe, medeniyetin dış otorite olmadan da ayakta kalabileceği yanılsamasını satar.</li>
+                            <li>Golding, 235 yıl sonra aynı deneyi çocuklarla yaparak Defoe'nun iyimserliğini yıkar.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 6 -->
+            <div class="slide">
+                <div class="slide-header">
+                    <span class="badge red">5. Bölüm • Bilimsel Çöküş</span>
+                    <h2>Teorinin Duvara Çarptığı An: David Reimer Vakası</h2>
+                    <p class="subtitle">"Kimlik ve cinsiyet sadece yetiştirmeyle şekillenir" tezinin trajik iflası.</p>
+                </div>
+                <div class="cols-2">
+                    <div class="box">
+                        <h3>Dr. John Money'nin "Boş Levha" Deneyi</h3>
+                        <ul>
+                            <li>Sünnet hatası yaşayan biyolojik erkek bebek Bruce Reimer, psikolog John Money'nin yönlendirmesiyle kız (<strong>"Brenda"</strong>) olarak yetiştirildi.</li>
+                            <li><strong>İddia:</strong> Çocuk biyolojisini bilmezse, çevre ve eğitimle tamamen kadın kimliği kazanır.</li>
+                            <li>Sol akademi bu vakayı yıllarca "Tabula Rasa'nın zaferi" olarak pazarladı.</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h3>Biyolojinin İntikamı</h3>
+                        <ul>
+                            <li>Reimer hiçbir zaman kız kimliğini benimsemedi; erkek içgüdüleri baskın çıktı.</li>
+                            <li>14 yaşında gerçeği öğrendiğinde anında erkek kimliğine döndü ve adını <strong>David</strong> yaptı.</li>
+                            <li><strong>Sonuç:</strong> Doğuştan gelen biyolojik kodlar, hiçbir ideolojik eğitimle silinemedi.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 7 -->
+            <div class="slide">
+                <div class="slide-header">
+                    <span class="badge gold">6. Bölüm • Sentez</span>
+                    <h2>Defoe vs. Golding: İki Zıt İnsan Tasavvuru</h2>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kriter</th>
+                            <th>Robinson Crusoe (Defoe)</th>
+                            <th>Sineklerin Tanrısı (Golding)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Felsefi Temel</strong></td>
+                            <td>John Locke / <em>Tabula Rasa</em></td>
+                            <td>Carl Jung / Arketipsel Eleştiri</td>
+                        </tr>
+                        <tr>
+                            <td><strong>İnsan Doğası</strong></td>
+                            <td>Rasyonel, ilerlemeci, doğaya hükmeden</td>
+                            <td>İlkel, kabileci, güç odaklı (Gölge)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Adanın İşlevi</strong></td>
+                            <td>Medeniyetin inşa edildiği atölye</td>
+                            <td>Medeniyet cilasının kazındığı test</td>
+                        </tr>
+                        <tr>
+                            <td><strong>İdeolojik Karşılık</strong></td>
+                            <td>Sosyal inşacılık, sol ütopyacılık</td>
+                            <td>Biyolojik realizm, değişmeyen doğa</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- SLIDE 8 -->
+            <div class="slide">
+                <div class="slide-header">
+                    <span class="badge gold">7. Bölüm • Hüküm</span>
+                    <h2>Sonuç: Levha Hiçbir Zaman Boş Değildi</h2>
+                    <p class="subtitle">İnsanı anlamak için hayali ütopyalara değil, değişmeyen doğasına bakmalıyız.</p>
+                </div>
+                <div class="box gold">
                     <ul>
-                        <li>Çocuklar adada dışarıdan gelen bir canavardan korkar.</li>
-                        <li><strong>Simon'ın Keşfi:</strong> Canavar ormanda değil, bizzat kendi içlerindedir.</li>
-                        <li>Golding'in Tezi: Kötülük ve şiddet sonradan öğrenilmez; insan doğasının ayrılmaz parçasıdır.</li>
+                        <li><strong>Daniel Defoe</strong>, insana dair <em>"olmasını istediğimiz"</em> rasyonel masalı yazdı.</li>
+                        <li><strong>William Golding</strong>, kurallar kalktığında insanın <em>"gerçekte ne olduğunu"</em> yüzümüze vurdu.</li>
+                        <li>Gerek <strong>Jung'un arketipleri</strong> gerekse <strong>David Reimer vakası</strong>, John Locke'un <em>Tabula Rasa</em> masalını ve modern solun "her şey sosyal inşadır" dogmasını kesin olarak çürütmüştür.</li>
                     </ul>
                 </div>
             </div>
+
         </div>
 
-        <!-- SLIDE 4: TABULA RASA VE SOL İDEOLOJİNİN YALANI -->
-        <div class="slide">
-            <span class="tag">3. Bölüm: İdeolojik Yanılgı</span>
-            <h2>John Locke’un <em>Tabula Rasa</em> Safsatası ve Modern Sol</h2>
-            <p class="subtitle">"İnsan boş bir levhadır, her şey toplumsal inşadır" dogmasının felsefi ve siyasi kökleri.</p>
-            <div class="grid-2">
-                <div class="card">
-                    <h3>Locke ve Aydınlanma İyimserliği</h3>
-                    <ul>
-                        <li>John Locke (1689): İnsan zihni doğuştan boş bir levhadır (<em>Tabula Rasa</em>); karakteri yalnızca çevre ve eğitim yazar.</li>
-                        <li>Bu görüş, insan doğasındaki karanlık ve bencil dürtüleri tamamen yok sayar.</li>
-                        <li>"Doğru sistemi kurarsak kusursuz insan yaratırız" ütopyasının temelidir.</li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <h3>Sol İdeoloji ve "Boş Sayfa" (Blank Slate)</h3>
-                    <ul>
-                        <li>Modern sol ve "sosyal inşacı" (social constructionist) akımlar bu dogmayı mutlaklaştırdı.</li>
-                        <li>Biyolojiyi, evrimsel psikolojiyi ve doğuştan gelen farkları reddedip her şeyi "kültürel kodlama"ya bağladılar.</li>
-                        <li>Suçun, şiddetin ve hiyerarşinin kaynağını insan doğasında değil, yalnızca "dış sistemde" aradılar.</li>
-                    </ul>
-                </div>
+        <!-- Dedicated Bottom Bar -->
+        <div class="slide-footer">
+            <span class="footer-title">Tabula Rasa vs. Arketipsel Eleştiri • Karşılaştırmalı Edebiyat</span>
+            <div class="nav-group">
+                <button class="nav-btn" id="prevBtn" onclick="prevSlide()">← Önceki</button>
+                <span class="page-num" id="slideCounter">1 / 8</span>
+                <button class="nav-btn" id="nextBtn" onclick="nextSlide()">Sonraki →</button>
             </div>
         </div>
-
-        <!-- SLIDE 5: DANIEL DEFOE - ROBINSON CRUSOE -->
-        <div class="slide">
-            <span class="tag">4. Bölüm: Aydınlanma Fantezisi</span>
-            <h2>Daniel Defoe: <em>Robinson Crusoe</em> (1719)</h2>
-            <p class="subtitle">John Locke felsefesinin edebiyattaki romantik ve gerçek dışı yansıması.</p>
-            <div class="grid-2">
-                <div class="card">
-                    <h3>Homo Economicus ve Rasyonel Kurucu</h3>
-                    <ul>
-                        <li>Crusoe ıssız adaya düştüğünde vahşileşmez; tam tersine 18. yüzyıl İngiliz düzenini adaya kopyalar.</li>
-                        <li>Çit çeker (özel mülkiyet), takvim tutar (rasyonalizm), muhasebe defteri yazar.</li>
-                        <li>Doğa ve içgüdüler, aklın mutlak kontrolü altındadır.</li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <h3>Defoe Neden Yanıldı?</h3>
-                    <ul>
-                        <li>Crusoe adaya "boş bir levha" olarak değil, yetişkin bir burjuvanın hazır yazılımıyla gelir.</li>
-                        <li>Defoe, medeniyetin dış etkenler olmadan da tek başına ayakta kalabileceği yanılsamasını satar.</li>
-                        <li>Golding, 235 yıl sonra aynı ada deneyini çocuklarla yaparak Defoe'nun bu iyimserliğini yerle bir eder.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <!-- SLIDE 6: DAVID REIMER VAKASI -->
-        <div class="slide">
-            <span class="tag">5. Bölüm: Bilimsel Çöküş</span>
-            <h2>Teorinin Duvara Çarptığı An: David Reimer Vakası</h2>
-            <p class="subtitle">"İnsan boş bir levhadır, kimlik ve cinsiyet sadece yetiştirmeyle şekillenir" tezinin trajik iflası.</p>
-            <div class="grid-2">
-                <div class="card">
-                    <h3>Dr. John Money'nin "Boş Levha" Deneyi (1965)</h3>
-                    <ul>
-                        <li>Sünnet hatası sonucu zarar gören biyolojik erkek bebek Bruce Reimer, sosyal inşacı psikolog John Money'nin yönlendirmesiyle kız ("Brenda") olarak yetiştirildi.</li>
-                        <li>Money'nin İddiası: Çocuk biyolojisini bilmezse, çevre ve eğitimle tamamen kadın kimliği kazanır.</li>
-                        <li>Sol akademi bu vakayı yıllarca "Tabula Rasa'nın zaferi" olarak pazarladı.</li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <h3>Biyolojinin İntikamı</h3>
-                    <ul>
-                        <li>Reimer hiçbir zaman kız kimliğini benimsemedi; erkek davranışları ve içgüdüleri baskın çıktı.</li>
-                        <li>14 yaşında gerçeği öğrendiğinde anında erkek kimliğine döndü ve adını David olarak değiştirdi.</li>
-                        <li><strong>Sonuç:</strong> Doğuştan gelen biyolojik ve arketipsel kodlar, hiçbir ideolojik eğitimle silinemedi.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <!-- SLIDE 7: KARŞILAŞTIRMA TABLOSU -->
-        <div class="slide">
-            <span class="tag gold">6. Bölüm: Sentez</span>
-            <h2>Defoe vs. Golding: İki Zıt İnsan Tasavvuru</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Kriter</th>
-                        <th>Robinson Crusoe (Defoe)</th>
-                        <th>Sineklerin Tanrısı (Golding)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Felsefi Temel</strong></td>
-                        <td>John Locke / <em>Tabula Rasa</em> & Aydınlanma</td>
-                        <td>Carl Jung / Arketipsel Eleştiri & Evrimsel Doğa</td>
-                    </tr>
-                    <tr>
-                        <td><strong>İnsan Doğası</strong></td>
-                        <td>Rasyonel, ilerlemeci, doğaya hükmeden</td>
-                        <td>İlkel, kabileci, güç ve şiddet eğilimli (Gölge)</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Adanın İşlevi</strong></td>
-                        <td>Medeniyetin sıfırdan inşa edildiği atölye</td>
-                        <td>Medeniyet cilasının kazındığı gerçeklik testi</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Siyasi/İdeolojik Karşılık</strong></td>
-                        <td>Sosyal inşacılık, sol ütopyacılık</td>
-                        <td>Biyolojik realizm, insan doğasının değişmezliği</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <!-- SLIDE 8: SONUÇ -->
-        <div class="slide">
-            <span class="tag gold">7. Bölüm: Hüküm</span>
-            <h2>Sonuç: Levha Hiçbir Zaman Boş Değildi</h2>
-            <p class="subtitle">Edebiyat ve bilim bize aynı gerçeği söyler: İnsanı anlamak için hayali ütopyalara değil, değişmeyen doğasına bakmalıyız.</p>
-            <div class="card gold" style="margin-top: 2rem;">
-                <ul>
-                    <li><strong>Daniel Defoe</strong>, insana dair <em>"olmasını istediğimiz"</em> rasyonel masalı yazdı.</li>
-                    <li><strong>William Golding</strong>, kurallar kalktığında insanın <em>"gerçekte ne olduğunu"</em> yüzümüze vurdu.</li>
-                    <li>Gerek <strong>Jung'un arketipleri</strong> gerekse <strong>David Reimer vakası</strong>, John Locke'un <em>Tabula Rasa</em> masalını ve modern solun "her şey sosyal inşadır" dogmasını kesin olarak çürütmüştür.</li>
-                </ul>
-            </div>
-        </div>
-
-    </div>
-
-    <div class="controls">
-        <span class="slide-counter" id="slideCounter">1 / 8</span>
-        <button onclick="prevSlide()">← Geri</button>
-        <button onclick="nextSlide()">İleri →</button>
     </div>
 
     <script>
@@ -459,18 +591,20 @@
         const slides = document.querySelectorAll('.slide');
         const progressBar = document.getElementById('progressBar');
         const slideCounter = document.getElementById('slideCounter');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const slidesContainer = document.getElementById('slidesContainer');
         const totalSlides = slides.length;
 
         function updateSlide() {
             slides.forEach((slide, index) => {
-                slide.classList.remove('active');
-                if (index === currentSlide) {
-                    slide.classList.add('active');
-                }
+                slide.classList.toggle('active', index === currentSlide);
             });
-            const progress = ((currentSlide + 1) / totalSlides) * 100;
-            progressBar.style.width = `${progress}%`;
+            slidesContainer.scrollTop = 0;
+            progressBar.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
             slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
         }
 
         function nextSlide() {
@@ -489,11 +623,30 @@
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
                 nextSlide();
             } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
                 prevSlide();
             }
         });
+
+        // Touch Swipe Support for iPhone
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const stage = document.getElementById('stage');
+
+        stage.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        stage.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 60) nextSlide();
+            if (touchEndX - touchStartX > 60) prevSlide();
+        }, { passive: true });
+
+        updateSlide();
     </script>
 </body>
 </html>
